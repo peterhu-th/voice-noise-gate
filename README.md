@@ -15,12 +15,14 @@ conda create -n voice-gate python=3.10 pip
 conda activate voice-gate
 pip install -e .
 python -m scripts.download_assets
+python -m scripts.download_noise
 python -m scripts.train_model
 python -m scripts.evaluate
+python -m scripts.evaluate_external_noise
 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -q
 ```
 
-如果已经存在 `assets/*.wav`，可以跳过下载。评测脚本会测试白噪声、粉红噪声、棕噪声、电流声、风扇声、键盘点击、敲击声和合成音色，并在多个 SNR 下叠加公开语音样本。
+如果已经存在 `assets/*.wav` 和 `assets/esc50-noise/*.wav`，可以跳过下载。`download_noise` 会从 [ESC-50](https://github.com/karoldvl/ESC-50) 选取 20 个公开环境噪声样本作为硬负样本，音频不会提交到仓库。ESC-50 使用 CC BY-NC 许可，商业使用前需要单独确认许可。评测脚本会测试白噪声、粉红噪声、棕噪声、电流声、风扇声、键盘点击、敲击声和合成音色，并在多个 SNR 下叠加公开语音样本。
 
 ## 运行门控
 

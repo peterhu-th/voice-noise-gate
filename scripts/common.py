@@ -36,7 +36,7 @@ def labeled_speech_frames(speech: np.ndarray, sample_rate: int, frame_ms: int = 
     return out
 
 
-def make_training_data(asset_paths: list[Path], sample_rate: int = 16000, seed: int = 0):
+def make_training_data(asset_paths: list[Path], noise_paths: list[Path] | None = None, sample_rate: int = 16000, seed: int = 0):
     rng = np.random.default_rng(seed)
     fs = sample_rate * 20 // 1000
     X, y = [], []
@@ -67,7 +67,22 @@ def make_training_data(asset_paths: list[Path], sample_rate: int = 16000, seed: 
             mixed = mix_at_snr(speech, noise, snr)
             for (clean_frame, is_speech), noisy_frame in zip(speech_frames, frames(mixed, fs)):
                 X.append(frame_features(noisy_frame, sample_rate)); y.append(int(is_speech))
+    # Optional real environmental-noise frames improve generalization beyond synthetic noise.
+    for path in (noise_paths or []):
+        try:
+            noise_audio = load_mono(path, sample_rate)
+        except Exception:
+            continue
+        for frame in frames(noise_audio, fs):
+            for gain_db in (-18, -10, -4, 2, 8):
+                X.append(frame_features(frame * (10 ** (gain_db / 20)), sample_rate)); y.append(0)
     X = np.asarray(X, dtype=np.float32)
     y = np.asarray(y, dtype=np.int32)
-    idx = rng.permutation(len(y))
+    # Keep real-noise diversity while preventing the negative class from
+    # dominating the tiny classifier. A 2:1 negative/positive cap is enough.
+    pos = np.flatnonzero(y == 1)
+    neg = np.flatnonzero(y == 0)
+    if len(neg) > 2 * len(pos):
+        neg = rng.choice(neg, size=2 * len(pos), replace=False)
+    idx = rng.permutation(np.concatenate([pos, neg]))
     return X[idx], y[idx]

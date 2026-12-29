@@ -64,7 +64,7 @@ class StreamingVoiceGate:
         if len(self.recent_energy) >= 8:
             energy_std = float(np.std(np.asarray(self.recent_energy)))
             shape_std = float(np.mean(np.std(np.stack(self.recent_shape), axis=0)))
-            stationary = (energy_std < 1.2 and shape_std < 0.055) or (shape_std < 0.025 and prob < 0.86)
+            stationary = (energy_std < 2.5 and shape_std < 0.060) or (shape_std < 0.035 and prob < 0.86)
         if not self.active and prob < 0.80 and (not vad or stationary):
             self.noise_floor = 0.95 * self.noise_floor + 0.05 * energy
         snr = energy - self.noise_floor

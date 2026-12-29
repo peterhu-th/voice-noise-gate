@@ -16,8 +16,8 @@ class GateConfig:
     sample_rate: int = 16000
     frame_ms: int = 20
     vad_mode: int = 3
-    model_threshold: float = 0.25
-    keep_threshold: float = 0.20
+    model_threshold: float = 0.40
+    keep_threshold: float = 0.35
     min_snr_db: float = 3.0
     start_frames: int = 3
     end_frames: int = 20
@@ -107,7 +107,7 @@ class VoiceGate:
             if len(recent_energy) >= 8 and len(recent_shape) >= 8:
                 energy_std = float(np.std(np.asarray(recent_energy)))
                 shape_std = float(np.mean(np.std(np.stack(recent_shape), axis=0)))
-                stationary = (energy_std < 1.2 and shape_std < 0.055) or (shape_std < 0.025 and prob < 0.86)
+                stationary = (energy_std < 2.5 and shape_std < 0.060) or (shape_std < 0.035 and prob < 0.86)
             if not active and prob < 0.80 and (not vad or stationary):
                 noise_floor = (1 - self.config.noise_update_alpha) * noise_floor + self.config.noise_update_alpha * energy
             snr = energy - noise_floor

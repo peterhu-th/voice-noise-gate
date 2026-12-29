@@ -12,7 +12,7 @@ class CompactSpeechModel:
     def __init__(self, estimator=None):
         self.estimator = estimator
 
-    def fit(self, X: np.ndarray, y: np.ndarray) -> "CompactSpeechModel":
+    def fit(self, X: np.ndarray, y: np.ndarray, positive_weight: float = 1.0) -> "CompactSpeechModel":
         self.estimator = HistGradientBoostingClassifier(
             max_iter=100,
             max_leaf_nodes=15,
@@ -20,7 +20,10 @@ class CompactSpeechModel:
             l2_regularization=1.0,
             random_state=0,
         )
-        self.estimator.fit(np.asarray(X, dtype=np.float32), np.asarray(y, dtype=np.int32))
+        X = np.asarray(X, dtype=np.float32)
+        y = np.asarray(y, dtype=np.int32)
+        sample_weight = np.where(y == 1, float(positive_weight), 1.0)
+        self.estimator.fit(X, y, sample_weight=sample_weight)
         return self
 
     def predict_proba(self, X: np.ndarray) -> np.ndarray:

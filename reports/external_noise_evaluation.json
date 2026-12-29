@@ -1,0 +1,122 @@
+[
+  {
+    "file": "airplane__1-11687-A-47.wav",
+    "kept_fraction": 0.0,
+    "noise_rejection": 1.0,
+    "segments": 0
+  },
+  {
+    "file": "car_horn__1-17124-A-43.wav",
+    "kept_fraction": 0.0,
+    "noise_rejection": 1.0,
+    "segments": 0
+  },
+  {
+    "file": "chainsaw__1-116765-A-41.wav",
+    "kept_fraction": 0.032,
+    "noise_rejection": 0.968,
+    "segments": 1
+  },
+  {
+    "file": "church_bells__1-13571-A-46.wav",
+    "kept_fraction": 0.288,
+    "noise_rejection": 0.712,
+    "segments": 3
+  },
+  {
+    "file": "clock_alarm__1-13613-A-37.wav",
+    "kept_fraction": 0.0,
+    "noise_rejection": 1.0,
+    "segments": 0
+  },
+  {
+    "file": "crackling_fire__1-17150-A-12.wav",
+    "kept_fraction": 0.0,
+    "noise_rejection": 1.0,
+    "segments": 0
+  },
+  {
+    "file": "door_wood_creaks__1-51805-A-33.wav",
+    "kept_fraction": 0.0,
+    "noise_rejection": 1.0,
+    "segments": 0
+  },
+  {
+    "file": "door_wood_knock__1-101336-A-30.wav",
+    "kept_fraction": 0.0,
+    "noise_rejection": 1.0,
+    "segments": 0
+  },
+  {
+    "file": "engine__1-18527-A-44.wav",
+    "kept_fraction": 0.0,
+    "noise_rejection": 1.0,
+    "segments": 0
+  },
+  {
+    "file": "fireworks__1-115545-A-48.wav",
+    "kept_fraction": 0.0,
+    "noise_rejection": 1.0,
+    "segments": 0
+  },
+  {
+    "file": "footsteps__1-155858-A-25.wav",
+    "kept_fraction": 0.0,
+    "noise_rejection": 1.0,
+    "segments": 0
+  },
+  {
+    "file": "glass_breaking__1-20133-A-39.wav",
+    "kept_fraction": 0.0,
+    "noise_rejection": 1.0,
+    "segments": 0
+  },
+  {
+    "file": "helicopter__1-172649-A-40.wav",
+    "kept_fraction": 0.0,
+    "noise_rejection": 1.0,
+    "segments": 0
+  },
+  {
+    "file": "keyboard_typing__1-137-A-32.wav",
+    "kept_fraction": 0.0,
+    "noise_rejection": 1.0,
+    "segments": 0
+  },
+  {
+    "file": "rain__1-17367-A-10.wav",
+    "kept_fraction": 0.0,
+    "noise_rejection": 1.0,
+    "segments": 0
+  },
+  {
+    "file": "siren__1-31482-A-42.wav",
+    "kept_fraction": 0.0,
+    "noise_rejection": 1.0,
+    "segments": 0
+  },
+  {
+    "file": "thunderstorm__1-101296-A-19.wav",
+    "kept_fraction": 0.0,
+    "noise_rejection": 1.0,
+    "segments": 0
+  },
+  {
+    "file": "vacuum_cleaner__1-100210-A-36.wav",
+    "kept_fraction": 0.036,
+    "noise_rejection": 0.964,
+    "segments": 1
+  },
+  {
+    "file": "washing_machine__1-21896-A-35.wav",
+    "kept_fraction": 0.0,
+    "noise_rejection": 1.0,
+    "segments": 0
+  },
+  {
+    "file": "wind__1-137296-A-16.wav",
+    "kept_fraction": 0.0,
+    "noise_rejection": 1.0,
+    "segments": 0
+  }
+]
